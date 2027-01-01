@@ -3,19 +3,7 @@ plugins {
   id("org.graalvm.buildtools.native") version "1.1.8"
 }
 
-// A release build runs on its bare semver tag, which is the version; other builds report 0.0.0.
-// scripts/lib.sh reads it the same way.
-version =
-  providers
-    .exec {
-      commandLine("git", "describe", "--tags", "--exact-match", "--match", "[0-9]*.[0-9]*.[0-9]*")
-      isIgnoreExitValue = true
-    }
-    .standardOutput
-    .asText
-    .get()
-    .trim()
-    .ifEmpty { "0.0.0" }
+version = file("VERSION").readText().trim()
 
 repositories { mavenCentral() }
 
@@ -65,5 +53,5 @@ tasks.test {
   useJUnitPlatform()
   jvmArgs(javacExports)
   // ConfigTest and ToolchainTest read these.
-  inputs.files("schema.json", "build.gradle.kts", "mise.toml")
+  inputs.files("deployment/schema.json", "build.gradle.kts", "mise.toml")
 }

@@ -1,24 +1,29 @@
 # dprint-plugin-google-java-format
 
-A [dprint](https://dprint.dev) plugin that formats Java with
-[google-java-format](https://github.com/google/google-java-format). Its output
-matches the google-java-format CLI's.
+[![npm version](https://img.shields.io/npm/v/@dprint/google-java-format.svg)](https://www.npmjs.com/package/@dprint/google-java-format)
+[![CI](https://github.com/dprint/dprint-plugin-google-java-format/workflows/CI/badge.svg)](https://github.com/dprint/dprint-plugin-google-java-format/actions?query=workflow%3ACI)
 
-## Setup
+Adapter for [google-java-format](https://github.com/google/google-java-format)
+for use as a formatting process plugin in
+[dprint](https://github.com/dprint/dprint). It formats Java (`.java`) files and
+matches the google-java-format CLI's output.
 
-```sh
-dprint add sargunv/dprint-plugin-google-java-format
+Originally created by [Sargun Vohra](https://github.com/sargunv).
+
+## Install
+
+[Install](https://dprint.dev/install/) and [setup](https://dprint.dev/setup/)
+dprint.
+
+Then in your project's directory with a dprint.json file, run:
+
+```shellsession
+dprint add google-java-format
 ```
 
-This adds an entry like the following to your dprint config:
-
-```jsonc
-{
-  "plugins": [
-    "https://plugins.dprint.dev/sargunv/google-java-format-0.1.0.json@<checksum>"
-  ]
-}
-```
+Note: This is a process plugin that runs a standalone native executable (not
+sandboxed like Wasm plugins). You do not need Java or google-java-format
+installed on your machine.
 
 ## Configuration
 
@@ -52,11 +57,8 @@ The global `indentWidth` doesn't apply: each style sets its own indents.
 
 Range formatting is not supported.
 
-## Versioning
-
-The plugin is versioned independently of google-java-format. Each release's
-notes say which google-java-format version it bundles. Upgrading the plugin may
-change formatting the same way upgrading google-java-format would.
+For an overview of the config, see
+https://dprint.dev/plugins/google-java-format/config/
 
 ## Platforms
 
@@ -72,6 +74,19 @@ files) with `dprint fmt` on a 32-core Linux machine:
 | ------------------------------------------------------- | ------------ | -------------------- |
 | dprint-plugin-exec + google-java-format's native binary | 3.8 s        | 1.2 s                |
 | dprint-plugin-google-java-format                        | 2.3 s        | 0.43 s               |
+
+## Versioning
+
+This repo automatically upgrades to the latest version of google-java-format
+once a day. You can check which version of google-java-format is being used by
+looking at `com.google.googlejavaformat:google-java-format` in the
+`build.gradle.kts` file in this repo:
+
+https://github.com/dprint/dprint-plugin-google-java-format/blob/main/build.gradle.kts
+
+The version of this plugin does not reflect the version of google-java-format.
+Upgrading the plugin may change formatting the same way upgrading
+google-java-format would.
 
 ## License
 
