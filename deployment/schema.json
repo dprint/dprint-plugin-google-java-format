@@ -1,7 +1,16 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-google-java-format/0.0.0/schema.json",
   "title": "dprint-plugin-google-java-format configuration",
   "type": "object",
+  "x-plugin": {
+    "displayName": "google-java-format",
+    "description": "google-java-format (Java) wrapper plugin.",
+    "keywords": ["java", "google-java-format"],
+    "configKey": "googleJavaFormat",
+    "fileExtensions": ["java"],
+    "configExcludes": []
+  },
   "properties": {
     "style": {
       "description": "The google-java-format style.",

@@ -21,13 +21,15 @@ class GoogleJavaFormatHandlerTest {
   fun `plugin info`() {
     assertTrue(PLUGIN_VERSION.matches(Regex("""\d+\.\d+\.\d+""")), PLUGIN_VERSION)
     val v = PLUGIN_VERSION
-    val base = "https://plugins.dprint.dev/sargunv/dprint-plugin-google-java-format"
+    val base = "https://plugins.dprint.dev/dprint/dprint-plugin-google-java-format"
     assertEquals(
       Json.parseToJsonElement(
           """{"name":"dprint-plugin-google-java-format","version":"$v",
             |"configKey":"googleJavaFormat",
-            |"helpUrl":"https://github.com/sargunv/dprint-plugin-google-java-format",
-            |"configSchemaUrl":"$base/$v/schema.json","updateUrl":"$base/latest.json"}"""
+            |"helpUrl":"https://dprint.dev/plugins/google-java-format",
+            |"configSchemaUrl":"$base/$v/schema.json","updateUrl":"$base/latest.json",
+            |"supportsRangeFormatting":false,"skipStableFormat":false,
+            |"allowPluginOverrideConfig":true}"""
             .trimMargin(),
         )
         .jsonObject,

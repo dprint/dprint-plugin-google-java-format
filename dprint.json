@@ -8,9 +8,15 @@
     "**/build",
     "**/.gradle",
     "**/.kotlin",
+    "**/dist",
+    "**/npm-dist",
+    "**/npm-binaries",
+    "**/release-zips",
+    "**/*.generated.yml",
     "gradlew",
     "gradlew.bat",
-    "mise.lock"
+    "mise.lock",
+    "deno.lock"
   ],
   "json": { "preferSingleLine": true },
   "markdown": { "textWrap": "always" },
@@ -24,11 +30,12 @@
     ]
   },
   "plugins": [
+    "npm:@dprint/typescript@0.96.1",
     "npm:@dprint/json@0.25.2",
     "npm:@dprint/markdown@0.26.0",
     "npm:@dprint/toml@0.9.0",
     "npm:dprint-plugin-yaml@0.6.0",
     "npm:@dprint/exec@0.8.0/plugin.json@9d6234ea05810c775f388c2a4cce82b9116b69294b65e0e1e9d64f1446283ef3",
-    "https://plugins.dprint.dev/sargunv/ktfmt-0.65.0.json@d355d4440dda00c0e315b5c39669f417bcfa76b64b68591fa1818f7a1f6b1005"
+    "https://plugins.dprint.dev/ktfmt-0.65.0.json@d355d4440dda00c0e315b5c39669f417bcfa76b64b68591fa1818f7a1f6b1005"
   ]
 }

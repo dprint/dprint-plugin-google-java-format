@@ -27,15 +27,18 @@ internal object GoogleJavaFormatHandler : PluginHandler<ResolvedConfig> {
     put("name", "dprint-plugin-google-java-format")
     put("version", PLUGIN_VERSION)
     put("configKey", "googleJavaFormat")
-    put("helpUrl", "https://github.com/sargunv/dprint-plugin-google-java-format")
+    put("helpUrl", "https://dprint.dev/plugins/google-java-format")
     put(
       "configSchemaUrl",
-      "https://plugins.dprint.dev/sargunv/dprint-plugin-google-java-format/$PLUGIN_VERSION/schema.json",
+      "https://plugins.dprint.dev/dprint/dprint-plugin-google-java-format/$PLUGIN_VERSION/schema.json",
     )
     put(
       "updateUrl",
-      "https://plugins.dprint.dev/sargunv/dprint-plugin-google-java-format/latest.json",
+      "https://plugins.dprint.dev/dprint/dprint-plugin-google-java-format/latest.json",
     )
+    put("supportsRangeFormatting", false)
+    put("skipStableFormat", false)
+    put("allowPluginOverrideConfig", true)
   }
     .toString()
 

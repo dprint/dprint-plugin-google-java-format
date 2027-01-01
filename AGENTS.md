@@ -1,9 +1,9 @@
 # dprint-plugin-google-java-format
 
 dprint process plugin that formats Java with google-java-format, compiled to a
-native executable with GraalVM native-image. Ported from
-[dprint-plugin-ktfmt](https://github.com/sargunv/dprint-plugin-ktfmt); the
-protocol, isolate pool, packaging, and workflows are shared code.
+native executable with GraalVM native-image. Shares protocol, isolate pool,
+packaging, and workflow patterns with
+[dprint-plugin-ktfmt](https://github.com/dprint/dprint-plugin-ktfmt).
 
 ## Project map
 
@@ -22,17 +22,26 @@ protocol, isolate pool, packaging, and workflows are shared code.
 - `src/main/resources/META-INF/native-image/dprint-plugin-google-java-format/`:
   registers this plugin's resources (licenses, `plugin.properties`).
   google-java-format ships its own native-image metadata in its jar.
-- `schema.json`: config JSON schema, shipped as a release asset. `ConfigTest`
-  checks its keys against `Config.kt`.
+- `VERSION`: plugin semver version, read by `build.gradle.kts` and the release
+  and packaging scripts.
+- `deployment/schema.json` and `deployment/overview.md`: config JSON schema and
+  dprint.dev overview shipped as release metadata. `ConfigTest` checks the
+  schema's keys against `Config.kt`.
 - `src/test/resources/parity/`: golden google-java-format CLI outputs per style
   (`.txt` so this repo's formatter skips them).
 - `tests/plugin.bats`: integration tests running real dprint on the packaged
   plugin.
 - `scripts/`: packaging (`package.sh`, `plugin-json.sh`), parity against the
-  google-java-format CLI (`parity.sh`, `parity-corpus.sh`), and the Windows CI
-  smoke test (`smoke.sh`).
-- `.github/workflows/`: `ci.yml` and `release.yml` share the native build matrix
-  in `native.yml`.
+  google-java-format CLI (`parity.sh`, `parity-corpus.sh`), the Windows CI smoke
+  test (`smoke.sh`), and Deno release/update scripts (`create_plugin_file.ts`,
+  `create_npm_packages.ts`, `publish_npm_packages.ts`,
+  `generate_release_notes.ts`, `update.ts`).
+- `.github/workflows/*.ts`: generate the `*.generated.yml` workflows with gagen.
+  Never hand-edit the YAML. Run `deno run -A <file>.ts` to regenerate, and `deno
+  run -A <file>.ts --lint` to verify.
+- `.github/scripts/`: release preparation (`release_prepare.ts`), macOS signing
+  and notarization (`sign_and_notarize_macos.sh`), and Verdaccio npm install
+  verification (`verify_npm_install.mjs`).
 
 ## Dev tool commands
 
@@ -52,9 +61,11 @@ Use `mise tasks ls --all` for the full task list.
 
 ## Project invariants
 
-- The release tag is the version, bare semver and independent of
-  google-java-format's. Pushing it builds, tests, and publishes the GitHub
-  release; untagged builds report `0.0.0`.
+- The plugin version lives in `VERSION`, bare semver and independent of
+  google-java-format's. The Release workflow bumps `VERSION` and dispatches
+  `publish.generated.yml`, which builds, signs/notarizes macOS binaries,
+  verifies the npm packages in Verdaccio, and publishes the GitHub release and
+  npm packages after approval in the `release` environment.
 - The google-java-format version in `build.gradle.kts` and `mise.toml` (the
   reference CLI) must match.
 - Release zips contain only the executable, named
