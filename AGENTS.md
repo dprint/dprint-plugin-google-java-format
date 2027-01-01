@@ -65,7 +65,7 @@ Use `mise tasks ls --all` for the full task list.
   google-java-format's. The Release workflow bumps `VERSION` and dispatches
   `publish.generated.yml`, which builds, signs/notarizes macOS binaries,
   verifies the npm packages in Verdaccio, and publishes the GitHub release and
-  npm packages after approval in the `release` environment.
+  npm packages in the `release` environment.
 - The google-java-format version in `build.gradle.kts` and `mise.toml` (the
   reference CLI) must match.
 - Release zips contain only the executable, named
